@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Flow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">ApiToDoApp</p>
+          <h1>Keep your tasks flowing</h1>
+          <p>Monitor API health, capture new ideas, and keep progress moving from a single surface.</p>
+        </div>
+        <div class="hero-status">
+          <span id="healthStatus" class="status-chip">Checking health…</span>
+          <button id="refreshHealth" class="ghost">Refresh API</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Quick add</h2>
+            <p>Add a task with a title and short description.</p>
+          </div>
+        </div>
+        <form id="taskForm" class="stack">
+          <label>
+            <span>Title</span>
+            <input type="text" name="title" id="title" placeholder="Team sync prep" required />
+          </label>
+          <label>
+            <span>Description</span>
+            <textarea name="description" id="description" placeholder="Outline agenda, collect updates" required></textarea>
+          </label>
+          <button class="primary" type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Tasks</h2>
+            <p>All tasks are stored in-memory for this demo API.</p>
+          </div>
+          <button id="refreshTasks" class="ghost">Reload</button>
+        </div>
+        <div id="message" role="status" aria-live="polite" class="message" hidden></div>
+        <div id="tasksGrid" class="grid" aria-live="polite" aria-busy="false"></div>
+        <p id="emptyState" class="empty">No tasks yet. Add one above to get started.</p>
+      </section>
+    </main>
+
+    <dialog id="editDialog">
+      <form id="editForm" method="dialog" class="stack compact">
+        <div class="panel-head">
+          <div>
+            <h3>Edit task</h3>
+            <p>Update any field and save changes.</p>
+          </div>
+          <button type="button" class="ghost" id="closeDialog">Close</button>
+        </div>
+        <input type="hidden" id="editId" />
+        <label>
+          <span>Title</span>
+          <input type="text" id="editTitle" required />
+        </label>
+        <label>
+          <span>Description</span>
+          <textarea id="editDescription" required></textarea>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="editCompleted" />
+          <span>Mark as completed</span>
+        </label>
+        <button type="submit" class="primary">Save changes</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
